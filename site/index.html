@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flip Tech Fast. | Local Tech Matchmaking</title>
+  <meta name="description"
+    content="Fast local tech matchmaking for buyers and sellers. Laptops, PCs, GPUs, phones, CPUs, RAM, and parts." />
+  <style>
+    :root {
+      --bg: #030307;
+      --panel: rgba(20, 20, 28, 0.72);
+      --panel-strong: rgba(28, 28, 38, 0.86);
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --soft: #6e6e73;
+      --blue: #0a84ff;
+      --purple: #bf5af2;
+      --pink: #ff375f;
+      --green: #30d158;
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.48);
+      --radius: 32px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(10, 132, 255, 0.35), transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(191, 90, 242, 0.35), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(48, 209, 88, 0.25), transparent 45%),
+        #030307;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(circle at center, black, transparent 72%);
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      background: rgba(10, 10, 16, 0.62);
+      backdrop-filter: blur(24px);
+      border-radius: 999px;
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.24);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .orb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--pink));
+      box-shadow: 0 0 28px rgba(10, 132, 255, 0.5);
+    }
+
+    .nav small {
+      color: var(--muted);
+    }
+
+    .hero {
+      min-height: calc(100vh - 120px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 0 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      color: #d9ecff;
+      border: 1px solid rgba(10, 132, 255, 0.35);
+      background: rgba(10, 132, 255, 0.12);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(48px, 7vw, 88px);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+      max-width: 720px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #fff, #c7e3ff 34%, #e9c9ff 68%, #ffd4df);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sub {
+      margin: 24px 0 32px;
+      color: #c7c7cc;
+      font-size: clamp(18px, 2.2vw, 24px);
+      line-height: 1.42;
+      max-width: 680px;
+      letter-spacing: -0.02em;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    button,
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 16px 24px;
+      font-size: 16px;
+      font-weight: 800;
+      color: white;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    button:hover,
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #0a84ff, #64d2ff);
+      box-shadow: 0 18px 42px rgba(10, 132, 255, 0.32);
+      border: 1px solid rgba(100, 210, 255, 0.45);
+    }
+
+    .secondary {
+      background: linear-gradient(135deg, #bf5af2, #ff375f);
+      box-shadow: 0 18px 42px rgba(191, 90, 242, 0.26);
+      border: 1px solid rgba(255, 55, 95, 0.35);
+    }
+
+    .primary.active-choice,
+    .secondary.active-choice {
+      outline: 3px solid rgba(255, 255, 255, 0.38);
+      outline-offset: 4px;
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .nav.is-stuck {
+      background: rgba(6, 6, 12, 0.92);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .proof-row {
+      margin-top: 30px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .proof-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 16px rgba(48, 209, 88, 0.8);
+    }
+
+    .glass-card {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      backdrop-filter: blur(28px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .preview {
+      padding: 24px;
+      min-height: 470px;
+      position: relative;
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 8px;
+    }
+
+    .traffic-lights i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .traffic-lights i:nth-child(1) {
+      background: #ff5f57;
+    }
+
+    .traffic-lights i:nth-child(2) {
+      background: #febc2e;
+    }
+
+    .traffic-lights i:nth-child(3) {
+      background: #28c840;
+    }
+
+    .mini-pill {
+      font-size: 12px;
+      color: #d1d1d6;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .match-card {
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      margin-bottom: 14px;
+    }
+
+    .match-card strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .match-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .score {
+      height: 9px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .score div {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+      border-radius: inherit;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 24px;
+    }
+
+    .stat small {
+      color: var(--muted);
+    }
+
+    .form-wrap {
+      display: none;
+      margin-top: 24px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid var(--border);
+      background: var(--panel-strong);
+      backdrop-filter: blur(28px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 4vw, 42px);
+      animation: appear .22s ease both;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .form-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 4vw, 44px);
+      letter-spacing: -0.05em;
+    }
+
+    .form-head p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      padding: 11px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+    }
+
+    form {
+      margin-top: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 8px;
+      color: #f2f2f7;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 15px 15px;
+      font-size: 16px;
+      outline: none;
+      transition: border .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    select option {
+      color: #111;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(10, 132, 255, 0.85);
+      box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.18);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .submit {
+      width: 100%;
+      margin-top: 24px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 22px 50px rgba(10, 132, 255, 0.25);
+    }
+
+    .privacy {
+      margin-top: 12px;
+      color: var(--soft);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .route-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(48, 209, 88, 0.10);
+      border: 1px solid rgba(48, 209, 88, 0.18);
+      color: #d8ffe2;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 40px 0 18px;
+      color: #fff;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -0.05em;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .step {
+      padding: 22px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .step b {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    footer {
+      margin-top: 42px;
+      text-align: center;
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+      }
+
+      .preview {
+        min-height: auto;
+      }
+
+      .grid,
+      .steps,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .form-head {
+        flex-direction: column;
+      }
+
+      .close-btn {
+        width: 100%;
+      }
+
+      .nav small {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="nav" id="navBar">
+      <div class="brand"><span class="orb"></span><span>Flip Tech Fast</span></div>
+      <small>Fast local buyer/seller matching</small>
+    </nav>
+
+    <section class="hero" id="top">
+      <div class="eyebrow"><span class="dot"></span> No account. No browsing. Just match.</div>
+      <h1><span class="gradient-text">Buy or sell tech</span><br>without wasting time.</h1>
+      <p class="sub">A cleaner way to match local buyers and sellers for laptops, gaming PCs, GPUs, phones, CPUs, RAM,
+        storage, and parts.</p>
+
+      <div class="actions">
+        <button id="buyerBtn" class="primary" onclick="showForm('buyer')">I’m Buying</button>
+        <button id="sellerBtn" class="secondary" onclick="showForm('seller')">I’m Selling</button>
+      </div>
+
+      <div class="proof-row" style="justify-content:center;">
+        <span><i class="dot"></i> 60-second intake</span>
+        <span><i class="dot"></i> Local-first matches</span>
+        <span><i class="dot"></i> You approve before connecting</span>
+      </div>
+    </section>
+
+    <section id="buyerForm" class="form-wrap">
+      <div class="form-head">
+        <div>
+          <h2>We find you tech locally - fast.</h2>
+          <p style="color:#aaa; margin-top:8px;">Most matches happen within 24–48 hours.</p>
+        </div>
+        <button class="close-btn" onclick="hideForms()">Back to home</button>
+      </div>
+
+      <form action="/submit" method="POST">
+        <input type="hidden" name="lead_type" value="buyer">
+
+        <div class="grid">
+          <div>
+            <label>What are you looking for?</label>
+            <select name="category" id="buyerCategory" onchange="updateBrands('buyer')" required>
+              <option value="">Select category</option>
+              <option value="GPU">GPU / Graphics Card</option>
+              <option value="Gaming PC">Gaming PC</option>
+              <option value="Laptop">Laptop</option>
+              <option value="Phone">Mobile Phone</option>
+              <option value="CPU">CPU / Processor</option>
+              <option value="RAM">RAM / Memory</option>
+              <option value="Storage">SSD / Storage</option>
+              <option value="Console">Game Console</option>
+              <option value="Other">Other Tech</option>
+            </select>
+          </div>
+          <div>
+            <label>Brand / platform</label>
+            <select name="brand" id="buyerBrand" required>
+              <option value="">Select brand/platform</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Model/spec notes</label>
+        <textarea name="notes"
+          placeholder="Example: RTX 3060 Ti, RTX 4070 laptop, iPhone 13 Pro, Ryzen 7 build, 32GB DDR5..."></textarea>
+
+        <div class="grid">
+          <div>
+            <label>Budget</label>
+            <input name="budget" placeholder="$500" required>
+          </div>
+          <div>
+            <label>City or ZIP (for local matching)</label>
+            <input name="location" placeholder="Chicago / 606xx" required>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div>
+            <label>How soon?</label>
+            <select name="urgency" required>
+              <option value="ASAP">ASAP</option>
+              <option value="This week">This week</option>
+              <option value="This month">This month</option>
+              <option value="Just looking">Just looking</option>
+            </select>
+          </div>
+          <div>
+            <label>Condition</label>
+            <select name="condition" required>
+              <option value="Either">Either</option>
+              <option value="Used">Used</option>
+              <option value="New">New</option>
+              <option value="Open box">Open box</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Best contact</label>
+        <input name="contact" placeholder="Phone or email" required>
+
+        <p style="font-size:13px; color:#888; text-align:center; margin-bottom:10px;">
+          No account. No browsing. Just matches.
+        </p>
+        <button class="submit" type="submit">Find My Match Now</button>
+        <div class="privacy">No public profile. No account. Your info is only used to create a match.</div>
+        <p style="font-size:12px; color:#888; text-align:center; margin-top:8px;">If no local match is available, we’ll expand the search nearby.</p>
+      </form>
+    </section>
+
+    <section id="sellerForm" class="form-wrap">
+      <div class="form-head">
+        <div>
+          <h2>We bring you real buyers.</h2>
+          <p style="color:#aaa; margin-top:8px;">
+            Most matches happen within 24–48 hours.
+          </p>
+        </div>
+        <button class="close-btn" onclick="hideForms()">Back to home</button>
+      </div>
+
+      <form action="/submit" method="POST">
+        <input type="hidden" name="lead_type" value="seller">
+
+        <div class="grid">
+          <div>
+            <label>What are you selling?</label>
+            <select name="category" id="sellerCategory" onchange="updateBrands('seller')" required>
+              <option value="">Select category</option>
+              <option value="GPU">GPU / Graphics Card</option>
+              <option value="Gaming PC">Gaming PC</option>
+              <option value="Laptop">Laptop</option>
+              <option value="Phone">Mobile Phone</option>
+              <option value="CPU">CPU / Processor</option>
+              <option value="RAM">RAM / Memory</option>
+              <option value="Storage">SSD / Storage</option>
+              <option value="Console">Game Console</option>
+              <option value="Other">Other Tech</option>
+            </select>
+          </div>
+          <div>
+            <label>Brand / platform</label>
+            <select name="brand" id="sellerBrand" required>
+              <option value="">Select brand/platform</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Specs / model / condition notes</label>
+        <textarea name="notes"
+          placeholder="Example: RTX 3070, iPhone 14, Ryzen 7 5800X, 16GB RAM, 1TB SSD, battery health, scratches..."></textarea>
+
+        <div class="grid">
+          <div>
+            <label>Asking price</label>
+            <input name="price" placeholder="$750" required>
+          </div>
+          <div>
+            <label>City or ZIP (for local matching)</label>
+            <input name="location" placeholder="Chicago / 606xx" required>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div>
+            <label>How soon?</label>
+            <select name="urgency" required>
+              <option value="ASAP">ASAP</option>
+              <option value="This week">This week</option>
+              <option value="This month">This month</option>
+              <option value="Not rushed">Not rushed</option>
+            </select>
+          </div>
+          <div>
+            <label>Condition</label>
+            <select name="condition" required>
+              <option value="Used">Used</option>
+              <option value="New">New</option>
+              <option value="Open box">Open box</option>
+              <option value="Parts / repair">Parts / repair</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Best contact</label>
+        <input name="contact" placeholder="Phone or email" required>
+
+        <p style="font-size:13px; color:#888; text-align:center; margin-bottom:10px;">
+          No account. No browsing. Just matches.
+        </p>
+        <button class="submit" type="submit">Find My Buyer</button>
+        <p style="font-size:13px; color:#9fb9ff; text-align:center; margin-top:10px;">Only pay if we bring you a real buyer.</p>
+        <div class="privacy">You approve before we connect you with a match.</div>
+        <p style="font-size:12px; color:#888; text-align:center; margin-top:8px;">If no local match is available, we’ll expand the search nearby.</p>
+      </form>
+    </section>
+
+    <h2 class="section-title">How it works</h2>
+    <section class="steps">
+      <div class="step"><b>1. Submit fast</b>
+        <p>Buyer or seller fills out the quick match form. No account needed.</p>
+      </div>
+      <div class="step"><b>2. We match</b>
+        <p>We compare category, price, location, urgency, and fit.</p>
+      </div>
+      <div class="step"><b>3. You connect</b>
+        <p>After approval, both sides get connected to make the deal.</p>
+      </div>
+    </section>
+
+    <footer>Flip Tech Fast • Local tech matchmaking • Chicago-first MVP</footer>
+  </main>
+
+  <script>
+    const brandOptions = {
+      "GPU": ["NVIDIA", "AMD", "Intel", "ASUS", "MSI", "Gigabyte", "EVGA", "Other"],
+      "Gaming PC": ["Custom Build", "Alienware", "HP Omen", "Lenovo Legion", "CyberPowerPC", "iBUYPOWER", "NZXT", "Other"],
+      "Laptop": ["Apple", "ASUS", "Lenovo", "Dell", "HP", "Acer", "MSI", "Razer", "Samsung", "Other"],
+      "Phone": ["Apple", "Samsung", "Google Pixel", "Motorola", "OnePlus", "Other"],
+      "CPU": ["Intel", "AMD", "Other"],
+      "RAM": ["DDR3", "DDR4", "DDR5", "Laptop RAM", "Desktop RAM", "Corsair", "G.Skill", "Crucial", "Other"],
+      "Storage": ["NVMe SSD", "SATA SSD", "HDD", "External Drive", "Samsung", "WD", "Crucial", "Seagate", "Other"],
+      "Console": ["PlayStation", "Xbox", "Nintendo Switch", "Steam Deck", "ROG Ally", "Legion Go", "Other"],
+      "Other": ["Other"]
+    };
+
+    function showForm(type) {
+      document.getElementById("buyerForm").style.display = type === "buyer" ? "block" : "none";
+      document.getElementById("sellerForm").style.display = type === "seller" ? "block" : "none";
+      document.getElementById("buyerBtn").classList.toggle("active-choice", type === "buyer");
+      document.getElementById("sellerBtn").classList.toggle("active-choice", type === "seller");
+      document.getElementById(type + "Form").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function hideForms() {
+      document.getElementById("buyerForm").style.display = "none";
+      document.getElementById("sellerForm").style.display = "none";
+      document.getElementById("buyerBtn").classList.remove("active-choice");
+      document.getElementById("sellerBtn").classList.remove("active-choice");
+      document.getElementById("top").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function updateBrands(type) {
+      const category = document.getElementById(type + "Category").value;
+      const brandSelect = document.getElementById(type + "Brand");
+      brandSelect.innerHTML = '<option value="">Select brand/platform</option>';
+      if (brandOptions[category]) {
+        brandOptions[category].forEach(brand => {
+          const option = document.createElement("option");
+          option.value = brand;
+          option.textContent = brand;
+          brandSelect.appendChild(option);
+        });
+      }
+    }
+    window.addEventListener("scroll", () => {
+      const nav = document.getElementById("navBar");
+      nav.classList.toggle("is-stuck", window.scrollY > 12);
+    });
+  </script>
+</body>
+
+</html>
